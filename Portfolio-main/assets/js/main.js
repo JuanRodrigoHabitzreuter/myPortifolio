@@ -1,6 +1,101 @@
 (function () {
   "use strict";})
 
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const themeSwitch = document.getElementById("themeSwitch");
+
+    // Carrega o tema guardado
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        themeSwitch.checked = true;
+    }
+
+    // Alterna o tema
+    themeSwitch.addEventListener("change", function () {
+        if (this.checked) {
+            document.body.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+        } else {
+            document.body.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+        }
+    }); 
+});
+
+  /**
+ * Hide controls on scroll down, show on scroll up
+ */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const controls = document.querySelector(".controls-wrapper");
+
+    if (!controls) return;
+
+    let lastScroll = 0;
+
+    window.addEventListener("scroll", () => {
+
+        let currentScroll = window.scrollY;
+
+        // No Hero sempre mostra
+        if (currentScroll < 100) {
+            controls.classList.remove("hide-controls");
+            lastScroll = currentScroll;
+            return;
+        }
+
+
+        // Descendo
+        if (currentScroll > lastScroll) {
+            controls.classList.add("hide-controls");
+        }
+
+        // Subindo
+        else {
+            controls.classList.remove("hide-controls");
+        }
+
+
+        lastScroll = currentScroll;
+
+    });
+    });
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const languageSwitch = document.getElementById("languageSwitch");
+
+    if (!languageSwitch) return;
+
+    // Recupera idioma salvo
+    const savedLanguage = localStorage.getItem("language") || "en";
+
+    // Define posição do botão
+    if (savedLanguage === "pt") {
+        languageSwitch.checked = true;
+    }
+
+    // Troca idioma
+    languageSwitch.addEventListener("change", function () {
+
+        if (this.checked) {
+            localStorage.setItem("language", "pt");
+            applyTranslations("pt");
+        } else {
+            localStorage.setItem("language", "en");
+            applyTranslations("en");
+        }
+
+    });
+
+    // Aplica idioma inicial
+    applyTranslations(savedLanguage);
+
+});
   /**
    * Easy selector helper function
    */
@@ -36,27 +131,42 @@
   };
 
   /**
-   * Navbar links active state on scroll
-   */
-  let navbarlinks = select("#navbar .scrollto", true);
-  const navbarlinksActive = () => {
-    let position = window.scrollY + 200;
-    navbarlinks.forEach((navbarlink) => {
-      if (!navbarlink.hash) return;
-      let section = select(navbarlink.hash);
-      if (!section) return;
-      if (
-        position >= section.offsetTop &&
-        position <= section.offsetTop + section.offsetHeight
-      ) {
-        navbarlink.classList.add("active");
-      } else {
-        navbarlink.classList.remove("active");
-      }
-    });
-  };
-  window.addEventListener("load", navbarlinksActive);
-  onscroll(document, navbarlinksActive);
+ * Navbar links active state on scroll
+ */
+let navbarlinks = select("#navbar .scrollto", true);
+
+const navbarlinksActive = () => {
+
+  let position = window.scrollY + window.innerHeight / 2;
+
+  navbarlinks.forEach((navbarlink) => {
+
+    if (!navbarlink.hash) return;
+
+    let section = select(navbarlink.hash);
+
+    if (!section) return;
+
+
+    if (
+      position >= section.offsetTop &&
+      position <= section.offsetTop + section.offsetHeight
+    ) {
+
+      navbarlink.classList.add("active");
+
+    } else {
+
+      navbarlink.classList.remove("active");
+
+    }
+
+  });
+
+};
+
+window.addEventListener("load", navbarlinksActive);
+window.addEventListener("scroll", navbarlinksActive);
 
   /**
    * Scrolls to an element with header offset
